@@ -123,7 +123,7 @@ def main():
     if manifest.get("provides") != ["commands"]:
         fail(f"provides должен быть ровно ['commands']: {manifest.get('provides')!r}")
     permissions = manifest.get("permissions", [])
-    expected_permissions = {"commands", "network"}
+    expected_permissions = {"commands", "network", "plugins", "timers"}
     if set(permissions) != expected_permissions or len(permissions) != len(expected_permissions):
         fail(f"permissions должны быть ровно {sorted(expected_permissions)}: {permissions!r}")
     extra = set(permissions) - ALLOWED_LUA_PERMISSIONS
@@ -161,9 +161,16 @@ def main():
             if lo is not None and hi is not None and hi <= lo:
                 fail(f"settings.{key}: max должен быть больше min")
 
-    for required in ("target_url", "second_url", "timeout_ms"):
+    for required in ("target_url", "second_url", "timeout_ms", "send_tg_report", "report_time"):
         if required not in seen_keys:
             fail(f"нет настройки {required}")
+    by_key = {s.get("key"): s for s in settings}
+    tg_switch = by_key["send_tg_report"]
+    if tg_switch.get("type") != "bool" or tg_switch.get("default") is not False:
+        fail("send_tg_report должен быть bool с default=false")
+    report_time = by_key["report_time"]
+    if report_time.get("type") != "text" or report_time.get("default") != "09:00":
+        fail("report_time должен быть text с default=\"09:00\"")
     for url_key in ("target_url", "second_url"):
         value = defaults.get(url_key, "")
         if isinstance(value, str) and value:
@@ -183,13 +190,29 @@ def main():
         label = str(action.get("label", "")).strip()
         if not label or len(label) > 120:
             fail(f"некорректный label действия {aid!r}")
-    if "check" not in seen_actions:
-        fail("нет действия check")
+    for required in ("check", "send-report"):
+        if required not in seen_actions:
+            fail(f"нет действия {required}")
 
     lua = main_lua.read_text(encoding="utf-8")
-    for needle in ("jarvis.fetch", "pcall(jarvis.fetch", "jarvis.now", "jarvis.norm", "panel_action", "command = function"):
+    for needle in (
+        "jarvis.fetch",
+        "pcall(jarvis.fetch",
+        "pcall(jarvis.plugins.call",
+        "pcall(jarvis.timers.after",
+        "pcall(jarvis.timers.cancel",
+        "jarvis.now",
+        "jarvis.norm",
+        "panel_action",
+        "command = function",
+        "send-report",
+        "tg-sender",
+    ):
         if needle not in lua:
             fail(f"в main.lua нет {needle}")
+    for direct in ("jarvis.fetch(", "jarvis.plugins.call(", "jarvis.timers.after(", "jarvis.timers.cancel("):
+        if direct in lua:
+            fail(f"прямой вызов {direct} без pcall")
     for forbidden in ("os.execute", "io.open", "require(", "string.lower", "jarvis.say", "os.clock"):
         if forbidden in lua:
             fail(f"в main.lua не должно быть {forbidden}")

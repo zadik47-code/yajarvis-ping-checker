@@ -1,17 +1,17 @@
 {
   "id": "ping-checker",
   "name": "Пинг-чекер",
-  "version": "1.0.0",
-  "description": "Проверяет доступность сети и задержку до выбранных узлов по голосовой команде.",
+  "version": "1.1.0",
+  "description": "Проверяет доступность сети и задержку до выбранных узлов по голосовой команде, а также умеет отправлять отчёт в Telegram через плагин tg-sender вручную или ежедневно по времени.",
   "author": "zadik47-code",
   "kind": "lua",
   "main": "main.lua",
   "api": 1,
-  "min_core": "0.11.0",
+  "min_core": "0.11.2",
   "category": "dev",
   "icon": "wifi",
   "provides": ["commands"],
-  "permissions": ["commands", "network"],
+  "permissions": ["commands", "network", "plugins", "timers"],
   "network_allow": [
     "ya.ru",
     "www.ya.ru",
@@ -40,9 +40,24 @@
       "default": 2500,
       "min": 1000,
       "max": 10000
+    },
+    {
+      "key": "send_tg_report",
+      "label": "Отправлять отчёт в Telegram",
+      "type": "bool",
+      "default": false,
+      "hint": "Отправка идёт через плагин tg-sender: он должен быть установлен, включён и настроен (bot_token, chat_id). Если выключено, кнопка отправки тоже не работает."
+    },
+    {
+      "key": "report_time",
+      "label": "Время автоматической отправки (ЧЧ:ММ)",
+      "type": "text",
+      "default": "09:00",
+      "hint": "Ежедневное время отправки в часовом поясе YaJarvis (часовой пояс из настроек панели). Оставьте пустым, чтобы отправлять только вручную кнопкой."
     }
   ],
   "actions": [
-    { "id": "check", "label": "Проверить пинг" }
+    { "id": "check", "label": "Проверить пинг" },
+    { "id": "send-report", "label": "Отправить отчёт в Telegram" }
   ]
 }
