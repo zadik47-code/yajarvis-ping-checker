@@ -5,6 +5,16 @@
 Плагин для [YaJarvis](https://github.com/newfpv/YaJarvis) — автор проекта **[newfpv (NewFPV)](https://github.com/newfpv)**.  
 Автор плагина: **[zadik47-code](https://github.com/zadik47-code)**.
 
+- Версия: `1.1.1`
+- Релиз: https://github.com/zadik47-code/yajarvis-ping-checker/releases/tag/v1.1.1
+- Топики репозитория: `yajarvis-plugin` (обязательный) и `yajarvis-dev` (категория «Разработка»)
+- Пакет: `jarvis-plugin.zip` — 7211 байт, SHA-256 `76c1af79f177fa4bbf071b42204c0ca78ee9db0d227628b75d059e936dcc2b45`; в релизе также лежит `SHA256SUMS`
+
+## Что нового в 1.1.1
+
+- Оформление под требования каталога community-плагинов YaJarvis: топик `yajarvis-plugin`, категория `yajarvis-dev`, архив `jarvis-plugin.zip` и `SHA256SUMS` в последнем релизе.
+- Код и возможности плагина не менялись по сравнению с 1.1.0.
+
 ## Что нового в 1.1.0
 
 - Настройка **«Отправлять отчёт в Telegram»** (`send_tg_report`, по умолчанию выключена).
@@ -93,4 +103,4 @@ with zipfile.ZipFile("jarvis-plugin.zip", "w", zipfile.ZIP_DEFLATED) as z:
 
 ## Публикация
 - Репозиторий: https://github.com/zadik47-code/yajarvis-ping-checker
-- Релиз: https://github.com/zadik47-code/yajarvis-ping-checker/releases/tag/v1.1.0 (`jarvis-plugin.zip` во вложении).
+- Релиз: https://github.com/zadik47-code/yajarvis-ping-checker/releases/tag/v1.1.1 (`jarvis-plugin.zip` и `SHA256SUMS` во вложении).
